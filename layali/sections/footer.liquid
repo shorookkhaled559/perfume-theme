@@ -1,0 +1,249 @@
+<footer class="site-footer full-width">
+  <div class="site-footer__inner page-width">
+    <div class="site-footer__brand">
+      <a class="site-footer__logo" href="{{ routes.root_url }}">{{ shop.name }}</a>
+      {%- if section.settings.tagline != blank -%}
+        <p class="site-footer__tagline">{{ section.settings.tagline }}</p>
+      {%- endif -%}
+
+      <ul class="site-footer__social">
+        {%- if section.settings.social_instagram != blank -%}
+          <li><a href="{{ section.settings.social_instagram }}" rel="noopener">Instagram</a></li>
+        {%- endif -%}
+        {%- if section.settings.social_tiktok != blank -%}
+          <li><a href="{{ section.settings.social_tiktok }}" rel="noopener">TikTok</a></li>
+        {%- endif -%}
+        {%- if section.settings.social_youtube != blank -%}
+          <li><a href="{{ section.settings.social_youtube }}" rel="noopener">YouTube</a></li>
+        {%- endif -%}
+        {%- if section.settings.social_x != blank -%}
+          <li><a href="{{ section.settings.social_x }}" rel="noopener">X</a></li>
+        {%- endif -%}
+      </ul>
+    </div>
+
+    {%- if section.settings.menu != blank -%}
+      <nav class="site-footer__col" aria-label="{{ section.settings.menu_heading | escape }}">
+        <h3 class="site-footer__heading">{{ section.settings.menu_heading }}</h3>
+        <ul>
+          {%- for link in section.settings.menu.links -%}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    {%- if section.settings.menu_care != blank -%}
+      <nav class="site-footer__col" aria-label="{{ section.settings.care_heading | escape }}">
+        <h3 class="site-footer__heading">{{ section.settings.care_heading }}</h3>
+        <ul>
+          {%- for link in section.settings.menu_care.links -%}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    {%- if section.settings.show_payment_icons -%}
+      <div class="site-footer__col">
+        <h3 class="site-footer__heading">{{ section.settings.payment_heading }}</h3>
+        <div class="site-footer__payment">
+          {%- for type in shop.enabled_payment_types -%}
+            {{ type | payment_type_svg_tag }}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="site-footer__bottom page-width">
+    {% render 'icon-star', size: 14 %}
+    <p>
+      &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ powered_by_link }}
+    </p>
+  </div>
+</footer>
+
+{% stylesheet %}
+  .site-footer {
+    margin-block-start: 3rem;
+    padding-block: 3rem 1.5rem;
+    background: var(--color-dark);
+    color: var(--color-on-dark);
+  }
+
+  .site-footer a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .site-footer a:hover {
+    color: var(--color-accent);
+  }
+
+  .site-footer__inner {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .site-footer__logo {
+    font-family: var(--font-heading--family);
+    font-size: 1.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  html[dir='rtl'] .site-footer__logo {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .site-footer__tagline {
+    margin-block: 0.5rem 1rem;
+    opacity: 0.8;
+  }
+
+  .site-footer__heading {
+    margin-block-end: 1rem;
+    font-size: 1rem;
+  }
+
+  .site-footer ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__social {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    gap: 1rem !important;
+  }
+
+  .site-footer__payment {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .site-footer__payment svg {
+    width: auto;
+    height: 1.6rem;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block-start: 2.5rem;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--color-accent);
+    font-size: 0.85rem;
+  }
+
+  .site-footer__bottom p {
+    margin: 0;
+    color: var(--color-on-dark);
+    opacity: 0.8;
+  }
+
+  @media (max-width: 989px) {
+    .site-footer__inner {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .site-footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.footer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Brand"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Elegance in every scent"
+    },
+    {
+      "type": "header",
+      "content": "Menus"
+    },
+    {
+      "type": "text",
+      "id": "menu_heading",
+      "label": "First menu heading",
+      "default": "Quick Links"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:labels.menu"
+    },
+    {
+      "type": "text",
+      "id": "care_heading",
+      "label": "Second menu heading",
+      "default": "Customer Care"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_care",
+      "label": "Second menu"
+    },
+    {
+      "type": "header",
+      "content": "Payment"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "t:labels.show_payment_icons",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "payment_heading",
+      "label": "Payment heading",
+      "default": "Payment Methods"
+    },
+    {
+      "type": "header",
+      "content": "Social media"
+    },
+    {
+      "type": "url",
+      "id": "social_instagram",
+      "label": "Instagram link"
+    },
+    {
+      "type": "url",
+      "id": "social_tiktok",
+      "label": "TikTok link"
+    },
+    {
+      "type": "url",
+      "id": "social_youtube",
+      "label": "YouTube link"
+    },
+    {
+      "type": "url",
+      "id": "social_x",
+      "label": "X link"
+    }
+  ]
+}
+{% endschema %}

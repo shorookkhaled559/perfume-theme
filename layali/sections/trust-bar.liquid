@@ -1,0 +1,101 @@
+<section class="trust-bar full-width">
+  <div class="page-width trust-bar__grid">
+    {%- for block in section.blocks -%}
+      <div class="trust-item" {{ block.shopify_attributes }}>
+        <span class="trust-item__icon">{% render 'icon-trust', name: block.settings.icon %}</span>
+        <strong>{{ block.settings.title }}</strong>
+        {%- if block.settings.text != blank -%}
+          <span class="trust-item__text">{{ block.settings.text }}</span>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .trust-bar {
+    margin-block: 2rem;
+    padding-block: 1.5rem;
+    background: var(--color-dark);
+    color: var(--color-on-dark);
+  }
+
+  .trust-bar__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1.5rem;
+  }
+
+  .trust-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    text-align: center;
+  }
+
+  .trust-item__icon {
+    display: inline-flex;
+    color: var(--color-accent);
+  }
+
+  .trust-item__text {
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+
+  @media (min-width: 750px) {
+    .trust-item + .trust-item {
+      border-inline-start: 1px solid rgba(255, 255, 255, 0.2);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Trust bar",
+  "max_blocks": 4,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "star", "label": "Star" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "truck", "label": "Delivery truck" },
+            { "value": "support", "label": "Support" }
+          ],
+          "default": "star"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Trusted payments"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust bar",
+      "blocks": [
+        { "type": "item" },
+        { "type": "item" },
+        { "type": "item" }
+      ]
+    }
+  ]
+}
+{% endschema %}

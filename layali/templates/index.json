@@ -1,0 +1,231 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "image": "shopify://shop_images/Layali_Perfume_in_a_Sunlit_Archway.png",
+        "min_height": 520,
+        "heading": "More than a scent..",
+        "heading_italic": "A story of elegance",
+        "text": "Discover the art of fragrance.",
+        "button_label": "Shop the collection",
+        "button_link": ""
+      }
+    },
+    "categories": {
+      "type": "arch-categories",
+      "blocks": {
+        "cat_1": {
+          "type": "category",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Stylized_Five-Petal_Flower_Icon_b67b1745-f4e2-45ff-b02e-9ba60b332a30.png",
+            "title": "Floral"
+          }
+        },
+        "cat_2": {
+          "type": "category",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Outlined_Branch_with_Leaf.png",
+            "title": "Woody"
+          }
+        },
+        "cat_3": {
+          "type": "category",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Ornate_Oriental_Lantern_Emblem.png",
+            "title": "Oriental"
+          }
+        },
+        "cat_4": {
+          "type": "category",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Minimalist_Citrus_Slice_Icon_78ef02e8-34f5-4349-bca3-b74bc52a8404.png",
+            "title": "Fresh"
+          }
+        },
+        "cat_5": {
+          "type": "category",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Amber_Gem_Faceted_Icon_9c6a1319-9ce1-4082-89ad-97a4d1aa75f7.png",
+            "title": "Amber"
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "cat_3",
+        "cat_4",
+        "cat_5"
+      ],
+      "settings": {
+        "heading": "Shop by category",
+        "image_fit": "cover"
+      }
+    },
+    "best_sellers": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "Best sellers",
+        "collection": "",
+        "products_to_show": 8,
+        "columns": 4,
+        "always_show_nav": true
+      }
+    },
+    "trust": {
+      "type": "trust-bar",
+      "blocks": {
+        "t_1": {
+          "type": "item",
+          "settings": {
+            "icon": "star",
+            "title": "Loved by customers",
+            "text": "Add your rating here"
+          }
+        },
+        "t_2": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "Secure payments",
+            "text": ""
+          }
+        },
+        "t_3": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Fast shipping",
+            "text": ""
+          }
+        },
+        "t_4": {
+          "type": "item",
+          "settings": {
+            "icon": "support",
+            "title": "Dedicated support",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "t_1",
+        "t_2",
+        "t_3",
+        "t_4"
+      ],
+      "settings": {}
+    },
+    "quiz": {
+      "type": "quiz-banner",
+      "settings": {
+        "heading": "Find your perfect scent",
+        "text": "Discover your mood, choose your fragrance.",
+        "button_label": "Take the fragrance quiz",
+        "button_link": ""
+      }
+    },
+    "notes": {
+      "type": "notes",
+      "blocks": {
+        "n_1": {
+          "type": "note",
+          "settings": {
+            "label": "Jasmine"
+          }
+        },
+        "n_2": {
+          "type": "note",
+          "settings": {
+            "label": "Oud"
+          }
+        },
+        "n_3": {
+          "type": "note",
+          "settings": {
+            "label": "Amber"
+          }
+        },
+        "n_4": {
+          "type": "note",
+          "settings": {
+            "label": "Vanilla"
+          }
+        }
+      },
+      "block_order": [
+        "n_1",
+        "n_2",
+        "n_3",
+        "n_4"
+      ],
+      "settings": {
+        "heading": "Explore the notes",
+        "text": "From floral to woody, find the notes that speak to you."
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "r_1": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Add what your customers say about your fragrances.",
+            "name": "Customer name"
+          }
+        },
+        "r_2": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Add what your customers say about your fragrances.",
+            "name": "Customer name"
+          }
+        }
+      },
+      "block_order": [
+        "r_1",
+        "r_2"
+      ],
+      "settings": {
+        "heading": "Our customers say"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Join our world",
+        "text": "Be the first to know about new launches and exclusive offers.",
+        "placeholder": "Your email address",
+        "button_label": "Subscribe",
+        "success_text": "Thank you for subscribing."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "categories",
+    "best_sellers",
+    "trust",
+    "quiz",
+    "notes",
+    "testimonials",
+    "newsletter"
+  ]
+}

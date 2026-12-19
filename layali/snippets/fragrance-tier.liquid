@@ -1,0 +1,16 @@
+{%- assign cleaned = notes | replace: '،', ',' -%}
+{%- assign list = cleaned | split: ',' -%}
+
+{%- if notes != blank -%}
+  <li class="pyramid__tier pyramid__tier--{{ tier }}">
+    <span class="pyramid__label">{{ label }}</span>
+    <span class="pyramid__notes">
+      {%- for note in list -%}
+        {%- assign note_text = note | strip -%}
+        {%- if note_text != blank -%}
+          <span class="pyramid__note">{{ note_text }}</span>
+        {%- endif -%}
+      {%- endfor -%}
+    </span>
+  </li>
+{%- endif -%}

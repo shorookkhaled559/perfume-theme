@@ -1,0 +1,221 @@
+{%- liquid
+  assign image = section.settings.image
+  assign image_mobile = section.settings.image_mobile
+  assign link = section.settings.button_link | default: routes.all_products_collection_url
+  assign focal = image.presentation.focal_point | default: '50% 50%'
+  assign focal_mobile = image_mobile.presentation.focal_point | default: focal
+-%}
+
+<section class="hero full-width" style="--hero-height: {{ section.settings.min_height }}px">
+  <div class="hero__media" style="--hero-focal: {{ focal }}; --hero-focal-mobile: {{ focal_mobile }}">
+    {%- if image != blank -%}
+      <picture>
+        {%- if image_mobile != blank -%}
+          <source
+            media="(max-width: 749px)"
+            srcset="{{ image_mobile | image_url: width: 600 }} 600w, {{ image_mobile | image_url: width: 900 }} 900w, {{ image_mobile | image_url: width: 1200 }} 1200w"
+            sizes="100vw"
+          >
+        {%- endif -%}
+        {{ image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '800, 1200, 1600, 2000, 2400', sizes: '100vw', alt: image.alt }}
+      </picture>
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'hero__placeholder' }}
+    {%- endif -%}
+  </div>
+
+  <div class="hero__content page-width">
+    <div class="hero__text-block">
+      <span class="hero__ornament">{% render 'icon-star', size: 20 %}</span>
+      <h1 class="hero__heading">
+        {{ section.settings.heading }}
+        {%- if section.settings.heading_italic != blank -%}
+          <br>
+          <em>{{ section.settings.heading_italic }}</em>
+        {%- endif -%}
+      </h1>
+      {%- if section.settings.text != blank -%}
+        <p class="hero__text">{{ section.settings.text }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a class="btn btn--primary" href="{{ link }}">
+          {{ section.settings.button_label }}
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: var(--hero-height);
+    background: var(--color-surface);
+    overflow: hidden;
+  }
+
+  .hero__media {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero__media picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero__media img,
+  .hero__media svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--hero-focal);
+  }
+
+  .hero__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--color-background) 25%, transparent 70%);
+  }
+
+  html[dir='rtl'] .hero__media::after {
+    background: linear-gradient(to left, var(--color-background) 25%, transparent 70%);
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding-block: 3rem;
+  }
+
+  .hero__text-block {
+    max-width: 32rem;
+  }
+
+  .hero__ornament {
+    display: inline-flex;
+    margin-block-end: 1rem;
+    color: var(--color-accent);
+  }
+
+  .hero__heading {
+    margin-block-end: 1rem;
+    font-size: clamp(2rem, 4.2vw, 3.1rem);
+    }
+
+  .hero__heading em {
+    font-style: italic;
+  }
+
+  .hero__text {
+    margin-block-end: 1.75rem;
+    font-size: 1.1rem;
+    }
+
+  @media (max-width: 749px) {
+    .hero {
+    min-height: clamp(26rem, calc(100svh - 12rem), 34rem);
+    align-items: end;
+      background: var(--color-background);
+    }
+
+    .hero__media {
+      inset-block-end: auto;
+      height: 72%;
+    }
+
+    .hero__media::after,
+    html[dir='rtl'] .hero__media::after {
+      background: linear-gradient(to top, var(--color-background) 0%, transparent 28%);
+    }
+
+    .hero__media img,
+    .hero__media svg {
+      object-position: var(--hero-focal-mobile);
+    }
+
+    .hero__content {
+      padding-block: 0.75rem 1.5rem;
+    }
+
+    .hero__text-block {
+      max-width: none;
+    }
+    .hero__heading {
+      margin-block-end: 0.5rem;
+      font-size: 1.6rem;
+    }
+
+    .hero__text {
+      margin-block-end: 1.25rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image (recommended 2400 x 1200)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile image (optional, recommended 1200 x 1500)"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "min": 400,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "label": "Minimum height",
+      "default": 520
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "More than a scent.."
+    },
+    {
+      "type": "text",
+      "id": "heading_italic",
+      "label": "Heading (italic second line)",
+      "default": "A story of elegance"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Discover the art of fragrance."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop the collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ]
+}
+{% endschema %}
