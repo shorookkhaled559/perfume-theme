@@ -1,64 +1,152 @@
-{% comment %}
-  This section is used in the search template to render search results for
-  products, articles, and pages.
+<section class="search">
+  <header class="page-header">
+    <span class="page-header__ornament">{% render 'icon-star', size: 20 %}</span>
+    <h1>{{ 'search.title' | t }}</h1>
+  </header>
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/search
-{% endcomment %}
+  <form class="search__form" action="{{ routes.search_url }}" method="get" role="search">
+    <label class="visually-hidden" for="SearchInput-{{ section.id }}">{{ 'search.title' | t }}</label>
+    <input
+      class="input"
+      id="SearchInput-{{ section.id }}"
+      type="search"
+      name="q"
+      value="{{ search.terms | escape }}"
+      placeholder="{{ 'search.placeholder' | t }}"
+      autocomplete="off"
+    >
+    <button type="submit" class="btn btn--primary">{{ 'search.submit' | t }}</button>
+  </form>
 
-<h1>{{ 'search.title' | t }}</h1>
+  {%- if search.performed -%}
+    {%- if search.results_count == 0 -%}
+      <p class="search__message">{{ 'search.no_results_html' | t: terms: search.terms }}</p>
+    {%- else -%}
+      <p class="search__message">{{ 'search.results_for_html' | t: terms: search.terms, count: search.results_count }}</p>
 
-<form action="{{ routes.search_url }}" method="get" role="search">
-  <input
-    type="search"
-    size="50"
-    name="q"
-    value="{{ search.terms | escape }}"
-    placeholder="{{ 'search.placeholder' | t }}"
-  >
-  <button type="submit">{{ 'search.submit' | t }}</button>
-</form>
+      {%- paginate search.results by 12 -%}
+        <ul class="search-grid">
+          {%- for result in search.results -%}
+            <li class="search-grid__item">
+              {%- if result.object_type == 'product' -%}
+                {% render 'product-card', product: result %}
+              {%- else -%}
+                <a class="result-card" href="{{ result.url }}">
+                  <span class="result-card__type">{{ result.object_type | capitalize }}</span>
+                  <span class="result-card__title">{{ result.title }}</span>
+                  <span class="result-card__text">
+                    {{- result.excerpt_or_content | default: result.content | strip_html | truncatewords: 24 -}}
+                  </span>
+                </a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
 
-{% if search.performed %}
-  {% if search.results_count == 0 %}
-    <p>{{ 'search.no_results_html' | t: terms: search.terms }}</p>
-  {% else %}
-    <p>{{ 'search.results_for_html' | t: terms: search.terms, count: search.results_count }}</p>
-
-    <div class="search-results">
-      {% paginate search.results by 20 %}
-        {% # Search result items may be an article, a page, or a product. %}
-        {% for result in search.results %}
-          <div class="search-result">
-            {% assign featured_image = result.featured_image | default: result.image %}
-            {% if featured_image %}
-              {% render 'image', class: 'search-result__image', image: featured_image, url: result.url, width: 400 %}
-            {% endif %}
-            <div class="search-result__content">
-              <p>
-                {{ result.title | link_to: result.url }}
-                {% if result.price %}
-                  {{ result.price | money_with_currency }}
-                {% endif %}
-              </p>
-            </div>
-          </div>
-        {% endfor %}
-
-        {{ paginate | default_pagination }}
-      {% endpaginate %}
-    </div>
-  {% endif %}
-{% endif %}
+        {%- if paginate.pages > 1 -%}
+          <nav class="pagination" aria-label="Pagination">
+            {%- if paginate.previous -%}
+              <a class="btn btn--outline" href="{{ paginate.previous.url }}">
+                <span class="arrow" aria-hidden="true">&larr;</span> Previous
+              </a>
+            {%- endif -%}
+            <span class="pagination__info">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+            {%- if paginate.next -%}
+              <a class="btn btn--outline" href="{{ paginate.next.url }}">
+                Next <span class="arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            {%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  {%- endif -%}
+</section>
 
 {% stylesheet %}
-  .search-results {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  .search {
+    padding-block: 2rem 3rem;
   }
-  .search-results .prev,
-  .search-results .page,
-  .search-results .next {
-    grid-column: 1 / -1;
+
+  .search__form {
+    display: flex;
+    gap: 0.75rem;
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+
+  .search__message {
+    margin-block: 1.5rem;
+    text-align: center;
+    opacity: 0.85;
+  }
+
+  .search-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 2.25rem);
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .search-grid__item {
+    display: flex;
+    min-width: 0;
+  }
+
+  .search-grid__item > * {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .result-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    background: var(--color-surface);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .result-card__type {
+    color: var(--color-accent);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  html[dir='rtl'] .result-card__type {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .result-card__title {
+    font-family: var(--font-heading--family);
+    font-size: 1.2rem;
+  }
+
+  .result-card__text {
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  @media (max-width: 989px) {
+    .search-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 749px) {
+    .search-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .search__form {
+      flex-direction: column;
+    }
   }
 {% endstylesheet %}
 

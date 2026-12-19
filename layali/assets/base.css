@@ -152,3 +152,108 @@ html[dir='rtl'] .arrow {
 .section-heading h2 {
   font-size: clamp(1.6rem, 3vw, 2rem);
 }
+/* Page header: ornament above the title */
+.page-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-end: 2rem;
+  text-align: center;
+}
+
+.page-header__ornament {
+  display: inline-flex;
+  color: var(--color-accent);
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+/* Rich text (page and article content) */
+.rte > * + * {
+  margin-block-start: 1rem;
+}
+
+.rte h2,
+.rte h3 {
+  margin-block-start: 1.75rem;
+}
+
+.rte img {
+  border-radius: 1rem;
+}
+
+.rte a {
+  color: inherit;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+
+.rte ul,
+.rte ol {
+  padding-inline-start: 1.5rem;
+}
+
+.rte blockquote {
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--color-accent);
+  font-family: var(--font-heading--family);
+  font-style: italic;
+}
+
+.rte table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rte th,
+.rte td {
+  padding: 0.5rem 0.75rem;
+  border-block-end: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+  text-align: start;
+}
+
+/* Inputs */
+.input {
+  width: 100%;
+  padding: 0.75rem 1.15rem;
+  border: 1px solid var(--color-foreground);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-foreground);
+  font: inherit;
+}
+
+textarea.input {
+  border-radius: 1.25rem;
+  resize: vertical;
+}
+
+.form-message {
+  padding: 0.75rem 1.1rem;
+  border-radius: 1rem;
+  background: var(--color-surface);
+  font-size: 0.9rem;
+}
+
+.form-message ul {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-block-start: 2.5rem;
+}
+
+.pagination__info {
+  font-size: 0.9rem;
+}

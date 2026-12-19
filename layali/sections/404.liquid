@@ -1,19 +1,52 @@
-{% comment %}
-  This section is used in the 404 template to render page shown when customers
-  enter an invalid store URL.
+<section class="not-found">
+  <div class="not-found__arch">
+    {% render 'icon-star', size: 26 %}
+    <h1 class="not-found__code">{{ '404.title' | t }}</h1>
+  </div>
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/404
-{% endcomment %}
+  <p class="not-found__text">{{ '404.not_found' | t }}</p>
 
-<h1>{{ '404.title' | t }}</h1>
+  <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">
+    {{ '404.back_to_shopping' | t }}
+    <span class="arrow" aria-hidden="true">&rarr;</span>
+  </a>
+</section>
 
-<p>
-  {{ '404.not_found' | t }}
-</p>
+{% stylesheet %}
+  .not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 3rem 4rem;
+    text-align: center;
+  }
 
-<a href="{{ routes.all_products_collection_url }}">
-  {{ '404.back_to_shopping' | t }}
-</a>
+  .not-found__text {
+    margin: 0.5rem 0 0;
+    font-size: 1.1rem;
+  }
+  .not-found__arch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    width: min(12rem, 60%);
+    aspect-ratio: 3 / 4;
+    padding-block-end: 2rem;
+    border-radius: 999px 999px 0 0;
+    background: var(--color-surface);
+    color: var(--color-accent);
+  }
+
+  .not-found__code {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    line-height: 1;
+  }
+{% endstylesheet %}
 
 {% schema %}
 {

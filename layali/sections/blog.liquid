@@ -1,35 +1,164 @@
-{% comment %}
-  This section is used in the blog template to render the blog page listing all
-  articles within a blog.
+{%- paginate blog.articles by section.settings.articles_per_page -%}
+  <section class="blog">
+    <header class="page-header">
+      <span class="page-header__ornament">{% render 'icon-star', size: 20 %}</span>
+      <h1>{{ blog.title }}</h1>
+    </header>
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/blog
-{% endcomment %}
+    {%- if blog.articles.size > 0 -%}
+      <ul class="blog-grid">
+        {%- for article in blog.articles -%}
+          <li class="article-card">
+            <a class="article-card__media" href="{{ article.url }}" tabindex="-1" aria-hidden="true">
+              {%- if article.image -%}
+                {{ article.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400, 600, 800', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 45vw, 100vw', alt: '' }}
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'article-card__placeholder' }}
+              {%- endif -%}
+            </a>
 
-<h1>{{ blog.title }}</h1>
+            {%- assign date = article.published_at | time_tag: format: 'date' -%}
+            <p class="article-card__meta">{{ 'blog.article_metadata_html' | t: date: date, author: article.author }}</p>
+            <h2 class="article-card__title">
+              <a href="{{ article.url }}">{{ article.title }}</a>
+            </h2>
+            {%- if section.settings.show_excerpt -%}
+              <p class="article-card__excerpt">
+                {{- article.excerpt_or_content | strip_html | truncatewords: 28 -}}
+              </p>
+            {%- endif -%}
+            <a class="article-card__more" href="{{ article.url }}">
+              Read more <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
 
-{% paginate blog.articles by 5 %}
-  {% for article in blog.articles %}
-    <div>
-      {% if article.image %}
-        {{ article.image | image_url: width: 1000 | image_tag }}
-      {% endif %}
-      <h2>
-        {{ article.title | link_to: article.url }}
-      </h2>
-      {% assign date = article.published_at | time_tag: format: 'date' %}
-      <p>{{ 'blog.article_metadata_html' | t: date: date, author: article.author }}</p>
-      <p>{{ article.excerpt }}</p>
-    </div>
-  {% endfor %}
+      {%- if paginate.pages > 1 -%}
+        <nav class="pagination" aria-label="Pagination">
+          {%- if paginate.previous -%}
+            <a class="btn btn--outline" href="{{ paginate.previous.url }}">
+              <span class="arrow" aria-hidden="true">&larr;</span> Previous
+            </a>
+          {%- endif -%}
+          <span class="pagination__info">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+          {%- if paginate.next -%}
+            <a class="btn btn--outline" href="{{ paginate.next.url }}">
+              Next <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          {%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- else -%}
+      <p class="blog__empty">No articles yet.</p>
+    {%- endif -%}
+  </section>
+{%- endpaginate -%}
 
-  {%- if paginate.pages > 1 -%}
-    {{- paginate | default_pagination -}}
-  {%- endif -%}
-{% endpaginate %}
+{% stylesheet %}
+  .blog {
+    padding-block: 2rem 3rem;
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .article-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .article-card__media {
+    display: block;
+    aspect-ratio: 4 / 3;
+    margin-block-end: 0.5rem;
+    border-radius: 1.5rem;
+    background: var(--color-surface);
+    overflow: hidden;
+  }
+
+  .article-card__media img,
+  .article-card__media svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .article-card__meta {
+    margin: 0;
+    font-size: 0.85rem;
+    opacity: 0.75;
+  }
+
+  .article-card__title {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+
+  .article-card__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .article-card__excerpt {
+    margin: 0;
+    opacity: 0.85;
+  }
+
+  .article-card__more {
+    margin-block-start: auto;
+    padding-block-start: 0.5rem;
+    color: inherit;
+    font-weight: 600;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 0.25em;
+  }
+
+  .blog__empty {
+    padding-block: 3rem;
+    text-align: center;
+  }
+
+  @media (max-width: 989px) {
+    .blog-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 749px) {
+    .blog-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.blog",
-  "settings": []
+  "settings": [
+    {
+      "type": "range",
+      "id": "articles_per_page",
+      "min": 6,
+      "max": 18,
+      "step": 3,
+      "label": "Articles per page",
+      "default": 9
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show excerpt",
+      "default": true
+    }
+  ]
 }
 {% endschema %}

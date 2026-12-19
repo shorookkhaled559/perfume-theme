@@ -1,13 +1,24 @@
-{% comment %}
-  This section is used in the page template to render store pages like About us
-  or Contact us.
+<section class="page">
+  <header class="page-header">
+    <span class="page-header__ornament">{% render 'icon-star', size: 20 %}</span>
+    <h1>{{ page.title }}</h1>
+  </header>
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/page
-{% endcomment %}
+  <div class="page__content rte">
+    {{ page.content }}
+  </div>
+</section>
 
-<h1>{{ page.title }}</h1>
+{% stylesheet %}
+  .page {
+    padding-block: 2rem 3rem;
+  }
 
-{{ page.content }}
+  .page__content {
+    max-width: 46rem;
+    margin-inline: auto;
+  }
+{% endstylesheet %}
 
 {% schema %}
 {

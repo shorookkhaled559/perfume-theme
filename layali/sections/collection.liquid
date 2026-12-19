@@ -47,13 +47,16 @@
         {%- if section.settings.show_sort and collection.sort_options.size > 0 -%}
           <div class="collection__sort">
             <label for="SortBy-{{ section.id }}">Sort by</label>
-            <select id="SortBy-{{ section.id }}" name="sort_by" data-sort-select>
-              {%- for option in collection.sort_options -%}
-                <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>
-                  {{ option.name }}
-                </option>
-              {%- endfor -%}
-            </select>
+            <span class="sort-field">
+              <select id="SortBy-{{ section.id }}" name="sort_by" data-sort-select>
+                {%- for option in collection.sort_options -%}
+                  <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>
+                    {{ option.name }}
+                  </option>
+                {%- endfor -%}
+              </select>
+              <svg class="sort-field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
           </div>
         {%- endif -%}
       </div>
@@ -251,11 +254,113 @@
     font-size: 0.9rem;
   }
 
-  .collection__sort select {
-    padding: 0.55rem 0.9rem;
+  .sort-field {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .sort-field select {
+    min-width: 12.5rem;
+    padding-block: 0.6rem;
+    padding-inline: 1.25rem 2.75rem;
     border: 1px solid var(--color-foreground);
-    background: transparent;
+    border-radius: 999px;
+    background-color: transparent;
     color: var(--color-foreground);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .sort-field select:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .sort-field select option {
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  .sort-field__icon {
+    position: absolute;
+    inset-inline-end: 1rem;
+    width: 0.9rem;
+    height: 0.9rem;
+    pointer-events: none;
+    transition: rotate 0.2s ease;
+  }
+
+  .sort-field:has(select:open) .sort-field__icon {
+    rotate: 180deg;
+  }
+
+  @supports (appearance: base-select) {
+    .sort-field select,
+    .sort-field select::picker(select) {
+      appearance: base-select;
+    }
+
+    .sort-field select::picker-icon {
+      display: none;
+    }
+
+    .sort-field select::picker(select) {
+      min-width: anchor-size(width);
+      margin-block: 0.4rem;
+      padding: 0.4rem;
+      border: 1px solid color-mix(in srgb, var(--color-accent) 70%, transparent);
+      border-radius: 1.25rem;
+      background: var(--color-background);
+      box-shadow: 0 12px 32px rgba(31, 42, 34, 0.18);
+      opacity: 0;
+      transform: translateY(-6px);
+      transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        overlay 0.2s allow-discrete,
+        display 0.2s allow-discrete;
+    }
+
+    .sort-field select::picker(select):popover-open {
+      opacity: 1;
+      transform: none;
+    }
+
+    @starting-style {
+      .sort-field select::picker(select):popover-open {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+    }
+
+    .sort-field select option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.6rem 1rem;
+      border-radius: 0.8rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .sort-field select option:hover,
+    .sort-field select option:focus-visible {
+      background: var(--color-surface);
+    }
+
+    .sort-field select option:checked {
+      background: var(--color-dark);
+      color: var(--color-on-dark);
+    }
+
+    .sort-field select option::checkmark {
+      order: 1;
+      color: var(--color-accent);
+    }
   }
 
   /* Without JavaScript the panel cannot be toggled, so keep it open */
