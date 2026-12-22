@@ -63,34 +63,39 @@
     "name": "t:general.colors",
     "settings": [
       {
-        "type": "color",
-        "id": "background_color",
-        "default": "#F3E7DA",
-        "label": "t:labels.background"
+        "type": "color_scheme_group",
+        "id": "color_schemes",
+        "definition": [
+          { "type": "color", "id": "background", "label": "Background", "default": "#FFFFFF" },
+          { "type": "color", "id": "foreground", "label": "Text", "default": "#1A1A18" },
+          { "type": "color", "id": "surface", "label": "Cards and soft sections", "default": "#F4EDE3" },
+          { "type": "color", "id": "card", "label": "Product cards and tiles", "default": "#F4EDE3" },
+          { "type": "color", "id": "on_card", "label": "Text on cards", "default": "#1A1A18" },
+          { "type": "color", "id": "accent", "label": "Accent (decorations)", "default": "#C9A27A" },
+          { "type": "color", "id": "accent_text", "label": "Accent text and links", "default": "#8C6A3C" },
+          { "type": "color", "id": "button", "label": "Button", "default": "#1F2A22" },
+          { "type": "color", "id": "button_text", "label": "Button text", "default": "#FFFFFF" },
+          { "type": "color", "id": "dark", "label": "Contrast sections (footer, banners)", "default": "#1F2A22" },
+          { "type": "color", "id": "on_dark", "label": "Text on contrast sections", "default": "#FFFFFF" }
+        ],
+        "role": {
+          "text": "foreground",
+          "background": "background",
+          "links": "accent_text",
+          "icons": "accent",
+          "primary_button": "button",
+          "on_primary_button": "button_text",
+          "primary_button_border": "button",
+          "secondary_button": "background",
+          "on_secondary_button": "foreground",
+          "secondary_button_border": "foreground"
+        }
       },
       {
-        "type": "color",
-        "id": "foreground_color",
-        "default": "#2B2118",
-        "label": "t:labels.foreground"
-      },
-      {
-        "type": "color",
-        "id": "surface_color",
-        "default": "#EBD9C8",
-        "label": "Surface (cards and sections)"
-      },
-      {
-        "type": "color",
-        "id": "dark_color",
-        "default": "#1F2A22",
-        "label": "Dark sections and buttons"
-      },
-      {
-        "type": "color",
-        "id": "accent_color",
-        "default": "#C9A27A",
-        "label": "Accent (gold)"
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "label": "Default color scheme",
+        "default": "scheme-1"
       },
       {
         "type": "range",

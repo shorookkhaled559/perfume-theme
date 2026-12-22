@@ -1,0 +1,118 @@
+{%- comment -%}
+  Renders one product card.
+  Parameter: product
+{%- endcomment -%}
+
+<article class="product-card">
+  <a class="product-card__media" href="{{ product.url }}">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '240, 360, 480, 600', sizes: '(min-width: 990px) 22vw, 45vw', alt: product.title }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'product-card__placeholder' }}
+    {%- endif -%}
+  </a>
+
+  <div class="product-card__info">
+    <h3 class="product-card__title">
+      <a href="{{ product.url }}">{{ product.title }}</a>
+    </h3>
+
+    <p class="product-card__price">
+      {%- if product.compare_at_price > product.price -%}
+        <s>{{ product.compare_at_price | money }}</s>
+      {%- endif -%}
+      {{ product.price | money }}
+    </p>
+
+    {%- if product.variants.size == 1 -%}
+      {%- form 'product', product, class: 'product-card__form' -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <button type="submit" class="btn btn--primary" {% unless product.available %}disabled{% endunless %}>
+          {%- if product.available -%}Add to cart{%- else -%}Sold out{%- endif -%}
+        </button>
+      {%- endform -%}
+    {%- else -%}
+      <a class="btn btn--primary" href="{{ product.url }}">Choose options</a>
+    {%- endif -%}
+  </div>
+</article>
+
+{% stylesheet %}
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 999px 999px 1.25rem 1.25rem;
+    background: var(--color-surface);
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .product-card__media {
+    display: block;
+    aspect-ratio: 4 / 3;
+    padding: 1.25rem 1rem 0;
+  }
+
+  .product-card__media img,
+  .product-card__media svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  .product-card__info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    margin-block-start: auto;
+    padding: 0.5rem 1rem 1.25rem;
+  }
+
+  .product-card__title {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .product-card__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .product-card__price {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .product-card__price s {
+    margin-inline-end: 0.5rem;
+    opacity: 0.6;
+  }
+
+  .product-card .btn {
+    width: 64%;
+    min-width: 8rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .product-card .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  @media (max-width: 749px) {
+    .product-card__media {
+      aspect-ratio: 1 / 1;
+      padding: 1rem 0.75rem 0;
+    }
+
+    .product-card .btn {
+      width: 80%;
+      min-width: 0;
+    }
+  }
+{% endstylesheet %}

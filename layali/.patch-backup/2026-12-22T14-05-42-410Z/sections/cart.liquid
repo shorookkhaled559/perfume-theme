@@ -1,0 +1,338 @@
+<section class="cart">
+  <header class="cart__header">
+    <span class="cart__ornament">{% render 'icon-star', size: 20 %}</span>
+    <h1>{{ 'cart.title' | t }}</h1>
+  </header>
+
+  {%- if cart.item_count == 0 -%}
+    <div class="cart__empty">
+      <p>Your cart is empty.</p>
+      <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">
+        Continue shopping <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post" class="cart__form" data-cart-form>
+      <div class="cart__layout">
+        <ul class="cart__items">
+          {%- for item in cart.items -%}
+            <li class="cart-item">
+              <a class="cart-item__media" href="{{ item.url }}">
+                {%- if item.image -%}
+                  {{ item.image | image_url: width: 300 | image_tag: loading: 'lazy', widths: '150, 300', sizes: '6rem', alt: item.product.title }}
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'cart-item__placeholder' }}
+                {%- endif -%}
+              </a>
+
+              <div class="cart-item__info">
+                <a class="cart-item__title" href="{{ item.url }}">{{ item.product.title }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <p class="cart-item__variant">{{ item.variant.title }}</p>
+                {%- endunless -%}
+                <p class="cart-item__unit">{{ item.final_price | money }}</p>
+                <a class="cart-item__remove" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a>
+              </div>
+
+              <div class="cart-item__qty">
+                <label class="visually-hidden" for="CartQty-{{ forloop.index }}">Quantity</label>
+                <input
+                  id="CartQty-{{ forloop.index }}"
+                  type="number"
+                  name="updates[]"
+                  value="{{ item.quantity }}"
+                  min="0"
+                  inputmode="numeric"
+                  data-cart-qty
+                >
+              </div>
+
+              <p class="cart-item__total">
+                {%- if item.original_line_price > item.final_line_price -%}
+                  <s>{{ item.original_line_price | money }}</s>
+                {%- endif -%}
+                {{ item.final_line_price | money }}
+              </p>
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        <aside class="cart__summary">
+          <div class="cart__subtotal">
+            <span>Subtotal</span>
+            <strong>{{ cart.total_price | money }}</strong>
+          </div>
+          <p class="cart__hint">Taxes and shipping are calculated at checkout.</p>
+
+          {%- if section.settings.show_note -%}
+            <label class="cart__note-label" for="CartNote">Order note</label>
+            <textarea id="CartNote" name="note" rows="3">{{ cart.note }}</textarea>
+          {%- endif -%}
+
+          <button type="submit" name="update" class="btn btn--outline cart__update" data-cart-update>
+            {{ 'cart.update' | t }}
+          </button>
+          <button type="submit" name="checkout" class="btn btn--primary cart__checkout">
+            {{ 'cart.checkout' | t }}
+          </button>
+
+          {%- if additional_checkout_buttons -%}
+            <div class="cart__dynamic">{{ content_for_additional_checkout_buttons }}</div>
+          {%- endif -%}
+
+          <a class="cart__continue" href="{{ routes.all_products_collection_url }}">Continue shopping</a>
+        </aside>
+      </div>
+    </form>
+  {%- endif -%}
+</section>
+
+{% stylesheet %}
+  .cart {
+    padding-block: 2rem 3rem;
+  }
+
+  .cart__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block-end: 2rem;
+    text-align: center;
+  }
+
+  .cart__ornament {
+    display: inline-flex;
+    color: var(--color-accent);
+  }
+
+  .cart__header h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .cart__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding-block: 2rem;
+    text-align: center;
+  }
+
+  .cart__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .cart__items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cart-item {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr) 5rem 6.5rem;
+    grid-template-areas: 'media info qty total';
+    align-items: center;
+    gap: 1rem 1.25rem;
+    padding-block: 1.25rem;
+    border-block-end: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+  }
+
+  .cart-item:first-child {
+    padding-block-start: 0;
+  }
+
+  .cart-item__media {
+    grid-area: media;
+    display: block;
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px 0.75rem 0.75rem;
+    background: var(--color-surface);
+    overflow: hidden;
+  }
+
+  .cart-item__media img,
+  .cart-item__media svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 0.6rem;
+    mix-blend-mode: multiply;
+  }
+
+  .cart-item__info {
+    grid-area: info;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .cart-item__title {
+    font-family: var(--font-heading--family);
+    font-size: 1.15rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cart-item__variant,
+  .cart-item__unit {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  .cart-item__remove {
+    margin-block-start: 0.35rem;
+    font-size: 0.85rem;
+    color: inherit;
+  }
+
+  .cart-item__qty {
+    grid-area: qty;
+  }
+
+  .cart-item__qty input {
+    width: 100%;
+    padding: 0.6rem 0.4rem;
+    border: 1px solid var(--color-foreground);
+    background: transparent;
+    color: var(--color-foreground);
+    text-align: center;
+  }
+
+  .cart-item__total {
+    grid-area: total;
+    margin: 0;
+    font-weight: 600;
+    text-align: end;
+  }
+
+  .cart-item__total s {
+    display: block;
+    font-weight: 400;
+    opacity: 0.6;
+  }
+
+  .cart__summary {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.75rem;
+    border-radius: 1.75rem;
+    background: var(--color-surface);
+  }
+
+  .cart__subtotal {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font-size: 1.1rem;
+  }
+
+  .cart__subtotal strong {
+    font-size: 1.35rem;
+  }
+
+  .cart__hint {
+    margin: 0;
+    font-size: 0.85rem;
+    opacity: 0.75;
+  }
+
+  .cart__note-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .cart__summary textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-foreground);
+    background: transparent;
+    color: var(--color-foreground);
+    font: inherit;
+    resize: vertical;
+  }
+
+  /* Update comes first in the markup so Enter updates, but Checkout shows first */
+  .cart__checkout {
+    order: 1;
+    width: 100%;
+    padding-block: 1rem;
+  }
+
+  .cart__update {
+    order: 2;
+    width: 100%;
+  }
+
+  .cart__dynamic {
+    order: 3;
+  }
+
+  .cart__continue {
+    order: 4;
+    text-align: center;
+    font-size: 0.9rem;
+    color: inherit;
+  }
+
+  @media (max-width: 989px) {
+    .cart__layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 749px) {
+    .cart-item {
+      grid-template-columns: 5rem minmax(0, 1fr) auto;
+      grid-template-areas:
+        'media info info'
+        'media qty total';
+    }
+
+    .cart-item__qty {
+      width: 4.5rem;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    function init() {
+      document.querySelectorAll('[data-cart-form]').forEach(function (form) {
+        form.addEventListener('change', function (event) {
+          if (!event.target.matches('[data-cart-qty]')) return;
+          var update = form.querySelector('[data-cart-update]');
+          if (update) update.click();
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:general.cart",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_note",
+      "label": "Show order note field",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

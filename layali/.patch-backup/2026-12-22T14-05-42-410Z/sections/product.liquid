@@ -1,0 +1,515 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign family = product.metafields.custom.scent_family.value
+  assign top_notes = product.metafields.custom.top_notes.value
+  assign heart_notes = product.metafields.custom.heart_notes.value
+  assign base_notes = product.metafields.custom.base_notes.value
+  assign has_notes = false
+  if top_notes != blank or heart_notes != blank or base_notes != blank
+    assign has_notes = true
+  endif
+-%}
+
+<section class="product" data-product-section>
+  <div class="product__grid">
+    <div class="product__gallery">
+      <div class="gallery__main {% if section.settings.arch_gallery %}arch{% endif %}">
+        {%- for image in product.images -%}
+          <div class="gallery__slide {% if forloop.first %}is-active{% endif %}" data-slide>
+            {%- if forloop.first -%}
+              {{ image | image_url: width: 1200 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200', sizes: '(min-width: 990px) 50vw, 100vw', alt: image.alt | default: product.title }}
+            {%- else -%}
+              {{ image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '600, 900, 1200', sizes: '(min-width: 990px) 50vw, 100vw', alt: image.alt | default: product.title }}
+            {%- endif -%}
+          </div>
+        {%- else -%}
+          <div class="gallery__slide is-active">
+            {{ 'product-1' | placeholder_svg_tag: 'gallery__placeholder' }}
+          </div>
+        {%- endfor -%}
+      </div>
+
+      {%- if product.images.size > 1 -%}
+        <ul class="gallery__thumbs">
+          {%- for image in product.images -%}
+            <li>
+              <button
+                type="button"
+                class="gallery__thumb {% if forloop.first %}is-active{% endif %}"
+                data-thumb
+                aria-label="Show image {{ forloop.index }}"
+              >
+                {{ image | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 160', sizes: '5rem', alt: '' }}
+              </button>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="product__info">
+      {%- if family != blank -%}
+        <p class="product__family">{{ family }}</p>
+      {%- endif -%}
+
+      <h1 class="product__title">{{ product.title }}</h1>
+
+      <p class="product__price">
+        <s data-price-compare {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}>
+          {%- if current_variant.compare_at_price > current_variant.price -%}
+            {{ current_variant.compare_at_price | money }}
+          {%- endif -%}
+        </s>
+        <span data-price-current>{{ current_variant.price | money }}</span>
+      </p>
+
+      {%- form 'product', product, class: 'product__form' -%}
+        {%- if product.has_only_default_variant -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {%- else -%}
+          <div class="field">
+            <label for="Variant-{{ section.id }}">{{ product.options | join: ' / ' }}</label>
+            <select id="Variant-{{ section.id }}" name="id" data-variant-select>
+              {%- for variant in product.variants -%}
+                <option
+                  value="{{ variant.id }}"
+                  {% if variant == current_variant %}selected{% endif %}
+                  data-variant-price="{{ variant.price | money | escape }}"
+                  data-variant-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | escape }}{% endif %}"
+                  data-variant-available="{{ variant.available }}"
+                  data-variant-image-index="{% if variant.featured_image %}{{ variant.featured_image.position | minus: 1 }}{% endif %}"
+                >
+                  {{ variant.title }}{% unless variant.available %} - Sold out{% endunless %}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+        {%- endif -%}
+
+        <div class="field field--qty">
+          <label for="Qty-{{ section.id }}">Quantity</label>
+          <input
+            id="Qty-{{ section.id }}"
+            type="number"
+            name="quantity"
+            value="1"
+            min="1"
+            inputmode="numeric"
+          >
+        </div>
+
+        <button
+          type="submit"
+          name="add"
+          class="btn btn--primary product__submit"
+          data-add-button
+          data-label-add="Add to cart"
+          data-label-sold="Sold out"
+          {% unless current_variant.available %}disabled{% endunless %}
+        >
+          <span data-add-label>
+            {%- if current_variant.available -%}Add to cart{%- else -%}Sold out{%- endif -%}
+          </span>
+        </button>
+
+        {%- if section.settings.show_payment_button -%}
+          {{ form | payment_button }}
+        {%- endif -%}
+      {%- endform -%}
+
+      {%- if has_notes and section.settings.show_notes -%}
+        <div class="pyramid">
+          <h2 class="pyramid__heading">{{ section.settings.notes_heading }}</h2>
+          <ol class="pyramid__tiers">
+            {% render 'fragrance-tier', tier: 'top', label: section.settings.label_top, notes: top_notes %}
+            {% render 'fragrance-tier', tier: 'heart', label: section.settings.label_heart, notes: heart_notes %}
+            {% render 'fragrance-tier', tier: 'base', label: section.settings.label_base, notes: base_notes %}
+          </ol>
+        </div>
+      {%- endif -%}
+
+      {%- if product.description != blank -%}
+        <div class="product__description">
+          {{ product.description }}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .product {
+    padding-block: 2rem 3rem;
+  }
+
+  .product__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .product__gallery {
+    width: 100%;
+    max-width: 27rem;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 990px) {
+    .product__grid {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+      gap: 3rem;
+    }
+
+    .product__gallery {
+      position: sticky;
+      inset-block-start: 1.5rem;
+    }
+  }
+
+  /* Gallery */
+  .gallery__main {
+    aspect-ratio: 5 / 6;
+    background: var(--color-surface);
+    overflow: hidden;
+  }
+
+  .gallery__slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+  }
+
+  .gallery__slide.is-active {
+    display: block;
+  }
+
+  .gallery__slide img,
+  .gallery__slide svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .gallery__thumbs {
+    display: flex;
+    gap: 0.75rem;
+    margin: 1rem 0 0;
+    padding: 0 0 0.25rem;
+    list-style: none;
+    overflow-x: auto;
+  }
+
+  .gallery__thumb {
+    display: block;
+    width: 4.5rem;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .gallery__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .gallery__thumb.is-active {
+    border-color: var(--color-accent);
+  }
+
+  /* Info */
+  .product__family {
+    margin-block-end: 0.5rem;
+    color: var(--color-accent-text);
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  html[dir='rtl'] .product__family {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .product__title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .product__price {
+    margin-block: 0.5rem 1.5rem;
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+
+  .product__price s {
+    margin-inline-end: 0.5rem;
+    font-weight: 400;
+    opacity: 0.6;
+  }
+  .product__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    --shopify-accelerated-checkout-button-block-size: 3.5rem;
+    --shopify-accelerated-checkout-button-border-radius: 999px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .field label {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .field select,
+  .field input {
+    width: 100%;
+    max-width: 22rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-foreground);
+    background: transparent;
+    color: var(--color-foreground);
+  }
+
+  .field--qty input {
+    max-width: 7rem;
+  }
+
+  .product__submit {
+    width: 100%;
+    padding-block: 1rem;
+  }
+
+  .product__submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .product__description {
+    margin-block-start: 2rem;
+  }
+
+  /* Fragrance pyramid */
+  .pyramid {
+    margin-block-start: 2.5rem;
+    text-align: center;
+  }
+
+  .pyramid__heading {
+    margin-block-end: 1rem;
+    font-size: 1.35rem;
+  }
+
+  .pyramid__tiers {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pyramid__tier {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.9rem 1rem;
+    border-radius: 1rem;
+  }
+
+  .pyramid__tier--top {
+    width: 60%;
+    border-radius: 999px 999px 1rem 1rem;
+    padding-block-start: 1.4rem;
+    background: var(--color-surface);
+  }
+
+  .pyramid__tier--heart {
+    width: 80%;
+    background: color-mix(in srgb, var(--color-surface) 65%, var(--color-accent));
+  }
+
+  .pyramid__tier--base {
+    width: 100%;
+    background: var(--color-dark);
+    color: var(--color-on-dark);
+  }
+
+  .pyramid__label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  html[dir='rtl'] .pyramid__label {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .pyramid__notes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 0.75rem;
+    font-family: var(--font-heading--family);
+    font-size: 1.05rem;
+  }
+
+  @media (max-width: 749px) {
+    .pyramid__tier--top {
+      width: 75%;
+    }
+
+    .pyramid__tier--heart {
+      width: 90%;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    function init() {
+      document.querySelectorAll('[data-product-section]').forEach(function (root) {
+        var slides = root.querySelectorAll('[data-slide]');
+        var thumbs = root.querySelectorAll('[data-thumb]');
+
+        function show(index) {
+          slides.forEach(function (slide, i) {
+            slide.classList.toggle('is-active', i === index);
+          });
+          thumbs.forEach(function (thumb, i) {
+            thumb.classList.toggle('is-active', i === index);
+            thumb.setAttribute('aria-current', i === index ? 'true' : 'false');
+          });
+        }
+
+        thumbs.forEach(function (thumb, i) {
+          thumb.addEventListener('click', function () {
+            show(i);
+          });
+        });
+
+        var select = root.querySelector('[data-variant-select]');
+        var price = root.querySelector('[data-price-current]');
+        var compare = root.querySelector('[data-price-compare]');
+        var button = root.querySelector('[data-add-button]');
+        var label = root.querySelector('[data-add-label]');
+
+        if (!select) return;
+
+        select.addEventListener('change', function () {
+          var option = select.options[select.selectedIndex];
+          var available = option.dataset.variantAvailable === 'true';
+
+          if (price) price.textContent = option.dataset.variantPrice;
+
+          if (compare) {
+            if (option.dataset.variantCompare) {
+              compare.textContent = option.dataset.variantCompare;
+              compare.hidden = false;
+            } else {
+              compare.hidden = true;
+            }
+          }
+
+          if (button) {
+            button.disabled = !available;
+            if (label) {
+              label.textContent = available ? button.dataset.labelAdd : button.dataset.labelSold;
+            }
+          }
+
+          if (option.dataset.variantImageIndex !== '') {
+            show(parseInt(option.dataset.variantImageIndex, 10));
+          }
+
+          var url = new URL(window.location.href);
+          url.searchParams.set('variant', option.value);
+          window.history.replaceState({}, '', url.toString());
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:general.product",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Gallery"
+    },
+    {
+      "type": "checkbox",
+      "id": "arch_gallery",
+      "label": "Arch-shaped main image",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Buy buttons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_button",
+      "label": "Show dynamic checkout buttons",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Fragrance pyramid"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_notes",
+      "label": "Show fragrance pyramid",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "notes_heading",
+      "label": "Pyramid heading",
+      "default": "Fragrance notes"
+    },
+    {
+      "type": "text",
+      "id": "label_top",
+      "label": "Top notes label",
+      "default": "Top notes"
+    },
+    {
+      "type": "text",
+      "id": "label_heart",
+      "label": "Heart notes label",
+      "default": "Heart notes"
+    },
+    {
+      "type": "text",
+      "id": "label_base",
+      "label": "Base notes label",
+      "default": "Base notes"
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

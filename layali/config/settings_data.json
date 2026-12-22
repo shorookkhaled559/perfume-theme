@@ -1,12 +1,52 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
-  "current": {}
+  "current": {
+    "color_scheme": "scheme-1",
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#FFFFFF",
+          "foreground": "#1A1A18",
+          "surface": "#F4EDE3",
+          "accent": "#C9A27A",
+          "accent_text": "#8C6A3C",
+          "button": "#1F2A22",
+          "button_text": "#FFFFFF",
+          "dark": "#1F2A22",
+          "on_dark": "#FFFFFF",
+          "card": "#F4EDE3",
+          "on_card": "#1A1A18"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#F3E7DA",
+          "foreground": "#2B2118",
+          "surface": "#EBD9C8",
+          "accent": "#C9A27A",
+          "accent_text": "#8C6A3C",
+          "button": "#1F2A22",
+          "button_text": "#F3E7DA",
+          "dark": "#1F2A22",
+          "on_dark": "#F3E7DA",
+          "card": "#EBD9C8",
+          "on_card": "#2B2118"
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "background": "#131815",
+          "foreground": "#F3EEE6",
+          "surface": "#1E2622",
+          "accent": "#C9A27A",
+          "accent_text": "#D9B98E",
+          "button": "#C9A27A",
+          "button_text": "#131815",
+          "dark": "#0B0F0D",
+          "on_dark": "#F3EEE6",
+          "card": "#EFE6DA",
+          "on_card": "#1A1A18"
+        }
+      }
+    }
+  }
 }

@@ -1,0 +1,50 @@
+{% style %}
+  {% # Loads all font variations with display: swap %}
+  {{ settings.type_primary_font | font_face: font_display: 'swap' }}
+  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+  {{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+  {{ settings.type_heading_font | font_face: font_display: 'swap' }}
+  {{ settings.type_heading_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+
+  :root {
+    --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
+    --font-primary--style: {{ settings.type_primary_font.style }};
+    --font-primary--weight: {{ settings.type_primary_font.weight }};
+    --font-heading--family: {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
+    --font-heading--style: {{ settings.type_heading_font.style }};
+    --font-heading--weight: {{ settings.type_heading_font.weight }};
+    --font-arabic: 'Segoe UI', Tahoma, Arial, sans-serif;
+
+    --page-width: {{ settings.max_page_width }};
+    --page-margin: {{ settings.min_page_margin }}px;
+    --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
+
+    {% # Fallback colors, used only if no color scheme exists yet %}
+    --color-background: #ffffff;
+    --color-foreground: #1a1a18;
+    --color-surface: #f4ede3;
+    --color-accent: #c9a27a;
+    --color-accent-text: #8c6a3c;
+    --color-button: #1f2a22;
+    --color-on-button: #ffffff;
+    --color-dark: #1f2a22;
+    --color-on-dark: #ffffff;
+  }
+
+  {%- for scheme in settings.color_schemes -%}
+    {%- if forloop.first -%}
+      :root,
+    {%- endif -%}
+    .color-{{ scheme.id }} {
+      --color-background: {{ scheme.settings.background }};
+      --color-foreground: {{ scheme.settings.foreground }};
+      --color-surface: {{ scheme.settings.surface }};
+      --color-accent: {{ scheme.settings.accent }};
+      --color-accent-text: {{ scheme.settings.accent_text }};
+      --color-button: {{ scheme.settings.button }};
+      --color-on-button: {{ scheme.settings.button_text }};
+      --color-dark: {{ scheme.settings.dark }};
+      --color-on-dark: {{ scheme.settings.on_dark }};
+    }
+  {%- endfor -%}
+{% endstyle %}

@@ -1,0 +1,110 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Layali",
+    "theme_version": "0.1.0",
+    "theme_author": "YOUR NAME",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://support.shopify.com/"
+  },
+  {
+    "name": "t:general.typography",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:general.fonts"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_primary_font",
+        "default": "work_sans_n4",
+        "label": "t:general.primary"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_heading_font",
+        "default": "playfair_display_n4",
+        "label": "Headings font"
+      }
+    ]
+  },
+  {
+    "name": "t:general.layout",
+    "settings": [
+      {
+        "type": "select",
+        "id": "max_page_width",
+        "label": "t:labels.page_width",
+        "options": [
+          {
+            "value": "80rem",
+            "label": "t:options.page_width.narrow"
+          },
+          {
+            "value": "96rem",
+            "label": "t:options.page_width.wide"
+          }
+        ],
+        "default": "80rem"
+      },
+      {
+        "type": "range",
+        "id": "min_page_margin",
+        "min": 10,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "t:labels.page_margin",
+        "default": 20
+      }
+    ]
+  },
+  {
+    "name": "t:general.colors",
+    "settings": [
+      {
+        "type": "color_scheme_group",
+        "id": "color_schemes",
+        "definition": [
+          { "type": "color", "id": "background", "label": "Background", "default": "#FFFFFF" },
+          { "type": "color", "id": "foreground", "label": "Text", "default": "#1A1A18" },
+          { "type": "color", "id": "surface", "label": "Cards and soft sections", "default": "#F4EDE3" },
+          { "type": "color", "id": "accent", "label": "Accent (decorations)", "default": "#C9A27A" },
+          { "type": "color", "id": "accent_text", "label": "Accent text and links", "default": "#8C6A3C" },
+          { "type": "color", "id": "button", "label": "Button", "default": "#1F2A22" },
+          { "type": "color", "id": "button_text", "label": "Button text", "default": "#FFFFFF" },
+          { "type": "color", "id": "dark", "label": "Contrast sections (footer, banners)", "default": "#1F2A22" },
+          { "type": "color", "id": "on_dark", "label": "Text on contrast sections", "default": "#FFFFFF" }
+        ],
+        "role": {
+          "text": "foreground",
+          "background": "background",
+          "links": "accent_text",
+          "icons": "accent",
+          "primary_button": "button",
+          "on_primary_button": "button_text",
+          "primary_button_border": "button",
+          "secondary_button": "background",
+          "on_secondary_button": "foreground",
+          "secondary_button_border": "foreground"
+        }
+      },
+      {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "label": "Default color scheme",
+        "default": "scheme-1"
+      },
+      {
+        "type": "range",
+        "id": "input_corner_radius",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "unit": "px",
+        "label": "t:labels.input_corner_radius",
+        "default": 4
+      }
+    ]
+  }
+]

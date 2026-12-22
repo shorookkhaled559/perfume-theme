@@ -1,0 +1,132 @@
+{%- paginate collections by section.settings.per_page -%}
+  <section class="collections-list" style="--cols-desktop: {{ section.settings.columns }}">
+    <header class="page-header">
+      <span class="page-header__ornament">{% render 'icon-star', size: 20 %}</span>
+      <h1>{{ 'collections.title' | t }}</h1>
+    </header>
+
+    <ul class="collections-list__grid">
+      {%- for collection in collections -%}
+        <li>
+          <a class="collection-tile" href="{{ collection.url }}">
+            <span class="collection-tile__media">
+              {%- if collection.featured_image -%}
+                {{ collection.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 990px) 20vw, 45vw', alt: '' }}
+              {%- else -%}
+                {{ 'collection-1' | placeholder_svg_tag: 'collection-tile__placeholder' }}
+              {%- endif -%}
+            </span>
+            <span class="collection-tile__title">{{ collection.title }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if paginate.pages > 1 -%}
+      <nav class="pagination" aria-label="Pagination">
+        {%- if paginate.previous -%}
+          <a class="btn btn--outline" href="{{ paginate.previous.url }}">
+            <span class="arrow" aria-hidden="true">&larr;</span> Previous
+          </a>
+        {%- endif -%}
+        <span class="pagination__info">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+        {%- if paginate.next -%}
+          <a class="btn btn--outline" href="{{ paginate.next.url }}">
+            Next <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        {%- endif -%}
+      </nav>
+    {%- endif -%}
+  </section>
+{%- endpaginate -%}
+
+{% stylesheet %}
+  .collections-list {
+    padding-block: 2rem 3rem;
+  }
+
+  .collections-list__grid {
+    --cols: var(--cols-desktop);
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: clamp(1rem, 3vw, 2.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .collection-tile {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 1 / 1.2;
+    border-radius: 999px 999px 0 0;
+    background: var(--color-surface);
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+    transition: transform 0.25s ease;
+  }
+
+  .collection-tile:hover {
+    transform: translateY(-4px);
+  }
+
+  .collection-tile__media {
+    display: block;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .collection-tile__media img,
+  .collection-tile__media svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .collection-tile__title {
+    padding: 0.5rem 0.75rem 1rem;
+    font-family: var(--font-heading--family);
+    font-size: 1.2rem;
+    text-align: center;
+  }
+
+  @media (max-width: 989px) {
+    .collections-list__grid {
+      --cols: 3;
+    }
+  }
+
+  @media (max-width: 749px) {
+    .collections-list__grid {
+      --cols: 2;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.collections_grid",
+  "settings": [
+    {
+      "type": "range",
+      "id": "columns",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "Columns on desktop",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "min": 8,
+      "max": 24,
+      "step": 4,
+      "label": "Collections per page",
+      "default": 12
+    }
+  ],
+  "presets": [{ "name": "t:general.collections_grid" }]
+}
+{% endschema %}

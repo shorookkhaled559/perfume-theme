@@ -42,30 +42,8 @@
     width: calc((100% - 2 * var(--arch-gap)) / 3);
     aspect-ratio: 1 / 1.08;
     border-radius: 999px 999px 0 0;
-
-background:
-  radial-gradient(
-    ellipse at 50% 35%,
-    rgba(255, 250, 241, 0.75) 0%,
-    rgba(239, 222, 202, 0.35) 45%,
-    transparent 80%
-  ),
-  radial-gradient(
-    ellipse at 5% 95%,
-    rgba(160, 119, 87, 0.16),
-    transparent 65%
-  ),
-  linear-gradient(
-    145deg,
-    #dfc9b3 0%,
-    #ead8c5 50%,
-    #e8d5c0 100%
-  );
-
-    box-shadow:
-      inset 0 0 35px rgba(126, 91, 65, 0.10);
-
-    color: inherit;
+    background: linear-gradient(180deg, var(--color-card), color-mix(in srgb, var(--color-card) 86%, var(--color-accent)));
+    color: var(--color-on-card);
     text-decoration: none;
     overflow: hidden;
     transition: transform 0.25s ease;
